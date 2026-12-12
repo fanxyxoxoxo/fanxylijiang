@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fanxy — Lijiang, privately guided</title>
+<meta name="description" content="Ready-made and tailor-made Lijiang itineraries by a local guide. Private guiding and car hire on request.">
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --ink:#1c1a17;
+    --muted:#6f6a61;
+    --line:#d8d2c6;
+    --accent:#c8432b;
+    --serif: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+    --sans: -apple-system, "Segoe UI", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- header ---------- */
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;gap:20px}
+  .brand{font-family:var(--serif);font-size:20px;letter-spacing:.02em;text-transform:none;white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .head-right{display:flex;align-items:center;gap:28px}
+  nav{display:flex;gap:28px;align-items:center}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .nav-cta{border:1px solid var(--ink);padding:8px 16px;color:var(--ink)!important}
+  .nav-cta:hover{background:var(--ink);color:var(--paper)!important}
+
+  /* gallery */
+  .destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .dest{border:1px solid var(--line);background:#faf8f3;cursor:pointer;text-align:left;font-family:var(--sans);padding:0;width:100%}
+  .dest .ph{overflow:hidden}
+  .dest img{width:100%;height:340px;object-fit:cover;transition:transform .6s ease}
+  .dest:hover img{transform:scale(1.04)}
+  .dest .bd{padding:20px 22px 22px}
+  .dest .no{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:16px}
+  .dest h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:8px 0 6px}
+  .dest p{font-size:13.5px;line-height:1.6;color:var(--muted)}
+  .dest .more{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .dest:hover .more{text-decoration:underline}
+
+  /* destination detail view */
+  .dest-view{display:none}
+  .dest-view.active{display:block}
+  .back-btn{appearance:none;border:1px solid var(--ink);background:transparent;padding:10px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);margin-bottom:28px;transition:.2s}
+  .back-btn:hover{background:var(--ink);color:var(--paper)}
+  .dest-view h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+  .dest-view .lead{color:var(--muted);font-size:15.5px;line-height:1.65;max-width:640px;margin-bottom:36px}
+  .spots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .spot{border:1px solid var(--line);background:#faf8f3;cursor:zoom-in}
+  .spot .ph{overflow:hidden}
+  .spot img{width:100%;height:230px;object-fit:cover;transition:transform .6s ease}
+  .spot:hover img{transform:scale(1.05)}
+  .spot figcaption{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;font-size:13px}
+  .spot figcaption .no{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:15px}
+  .spot figcaption .nm{color:#45413a}
+  .empty-note{border:1px dashed var(--line);padding:44px 28px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.7;background:#faf8f3}
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(20,18,15,.92);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:28px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1100px,94vw);max-height:80vh;object-fit:contain;border:1px solid rgba(244,241,234,.25)}
+  .lightbox .lb-cap{color:#f4f1ea;font-family:var(--serif);font-style:italic;font-size:17px;margin-top:18px;text-align:center}
+  .lightbox .lb-close{position:absolute;top:18px;right:22px;color:#f4f1ea;background:transparent;border:1px solid rgba(244,241,234,.4);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+  .lightbox .lb-close:hover{background:#f4f1ea;color:#1c1a17}
+  .lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);color:#f4f1ea;background:transparent;border:1px solid rgba(244,241,234,.4);width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
+  .lightbox .lb-nav:hover{background:#f4f1ea;color:#1c1a17}
+  .lightbox .lb-prev{left:18px}
+  .lightbox .lb-next{right:18px}
+  .lightbox .lb-count{color:rgba(244,241,234,.65);font-size:12px;letter-spacing:.2em;margin-top:10px}
+
+  /* language + music switcher (merged control) */
+  .controls{display:flex;border:1px solid var(--line);background:#faf8f3}
+  .lang-wrap{position:relative}
+  .lang-current{appearance:none;border:0;background:transparent;padding:8px 13px;font-size:12.5px;letter-spacing:.08em;color:var(--ink);cursor:pointer;font-family:var(--sans);transition:.15s;display:flex;align-items:center;gap:7px;min-width:78px;justify-content:space-between}
+  .lang-current:hover{background:#efe9dd}
+  .lang-current .caret{font-size:9px;color:var(--muted);transition:transform .2s}
+  .lang-wrap.open .caret{transform:rotate(180deg)}
+  .lang-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:100%;background:#faf8f3;border:1px solid var(--line);box-shadow:0 10px 28px rgba(28,26,23,.14);z-index:60;display:none;padding:4px}
+  .lang-wrap.open .lang-menu{display:block}
+  .lang-menu button{display:flex;width:100%;appearance:none;border:0;background:transparent;padding:9px 12px;font-size:12.5px;letter-spacing:.08em;color:var(--muted);cursor:pointer;font-family:var(--sans);text-align:left;transition:.15s;white-space:nowrap}
+  .lang-menu button:hover{color:var(--ink);background:#efe9dd}
+  .lang-menu button.active{color:var(--paper);background:var(--ink)}
+  .music-btn{appearance:none;border:0;border-left:1px solid var(--line);background:transparent;padding:8px 13px;font-size:12.5px;letter-spacing:.08em;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:.15s;display:flex;align-items:center;gap:7px}
+  .music-btn:hover{color:var(--ink)}
+  .music-btn .bars{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+  .music-btn .bars i{display:block;width:3px;background:currentColor;height:4px;transition:height .3s}
+  .music-btn.playing{color:var(--ink)}
+  .music-btn.playing .bars i{animation:eq 0.9s ease-in-out infinite}
+  .music-btn.playing .bars i:nth-child(2){animation-delay:.25s}
+  .music-btn.playing .bars i:nth-child(3){animation-delay:.5s}
+  @keyframes eq{0%,100%{height:4px}50%{height:11px}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 56px}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .kicker b{color:var(--accent);font-weight:600}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.5vw,92px);line-height:1.08;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:34px;flex-wrap:wrap}
+  .hero-sub p{max-width:520px;font-size:17px;line-height:1.65;color:#3d3a34}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 26px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .hero-img{margin-top:52px;border:1px solid var(--line);position:relative}
+  .hero-img .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hero-img .track::-webkit-scrollbar{display:none}
+  .hero-img .slide{flex:0 0 100%;scroll-snap-align:start}
+  .hero-img .slide img{width:100%;height:clamp(280px,52vw,560px);object-fit:cover}
+  .hero-img .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(250,248,243,.92);color:var(--ink);font-size:20px;cursor:pointer;line-height:1;z-index:5;transition:.2s}
+  .hero-img .nav-arrow:hover{background:var(--ink);color:var(--paper)}
+  .hero-img .nav-prev{left:14px}
+  .hero-img .nav-next{right:14px}
+  .hero-img .dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+  .hero-img .dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);background:transparent;padding:0;cursor:pointer}
+  .hero-img .dots button.active{background:var(--accent);border-color:var(--accent)}
+  .hero-motto{margin-top:44px}
+  .hero-motto .big{font-family:var(--serif);font-size:clamp(34px,5vw,54px);color:#e07a2f;line-height:1.1;letter-spacing:.06em}
+  .hero-motto .small{font-size:13.5px;color:var(--ink);letter-spacing:.12em;margin-top:10px}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:48px;flex-wrap:wrap;gap:12px}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.5vw,52px)}
+  .sec-head h2 em{font-style:italic;color:var(--accent)}
+  .sec-no{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .sec-no b{color:var(--accent)}
+
+  /* products */
+  .products{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .card{border:1px solid var(--line);background:#faf8f3;display:flex;flex-direction:column}
+  .card .ph{overflow:hidden;border-bottom:1px solid var(--line)}
+  .card .ph img{width:100%;height:300px;object-fit:cover;transition:transform .6s ease}
+  .card:hover .ph img{transform:scale(1.03)}
+  .card .bd{padding:30px 30px 34px;display:flex;flex-direction:column;flex:1}
+  .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.2;margin-bottom:12px}
+  .card p{font-size:15px;line-height:1.65;color:#45413a;flex:1}
+  .feat{list-style:none;margin:20px 0 26px;border-top:1px solid var(--line)}
+  .feat li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:#45413a;display:flex;justify-content:space-between;gap:16px}
+  .feat li span:last-child{color:var(--muted);text-align:right}
+  .price-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .price{font-family:var(--serif);font-size:34px}
+  .price small{font-size:13px;font-family:var(--sans);color:var(--muted);letter-spacing:.06em}
+  .buy{background:var(--ink);color:var(--paper);padding:13px 24px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);cursor:pointer;transition:.2s}
+  .buy:hover{background:var(--accent);border-color:var(--accent)}
+  .note{font-size:12px;color:var(--muted);margin-top:14px}
+
+  /* private guide */
+  .guide{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  .guide .ph{border:1px solid var(--line)}
+  .guide .ph img{width:100%;height:520px;object-fit:cover}
+  .guide h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.3;margin-bottom:18px}
+  .guide h3 em{font-style:italic;color:var(--accent)}
+  .guide p{font-size:16px;line-height:1.7;color:#3d3a34;margin-bottom:16px}
+  .svc{list-style:none;margin:26px 0 32px}
+  .svc li{display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+  .svc li:last-child{border-bottom:1px solid var(--line)}
+  .svc .n{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:18px;min-width:34px}
+  .svc b{display:block;font-size:15px;margin-bottom:4px}
+  .svc span{font-size:14px;color:var(--muted);line-height:1.55}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .step{border-top:2px solid var(--ink);padding-top:20px}
+  .step .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent)}
+  .step h4{font-family:var(--serif);font-weight:400;font-size:21px;margin:12px 0 10px}
+  .step p{font-size:14.5px;line-height:1.65;color:#45413a}
+
+  /* testimonials placeholder */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .quote{border:1px solid var(--line);background:#faf8f3;padding:28px}
+  .quote .stars{color:var(--accent);letter-spacing:.2em;font-size:13px;margin-bottom:16px}
+  .quote p{font-family:var(--serif);font-size:17px;line-height:1.55;font-style:italic;margin-bottom:18px}
+  .quote .who{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* contact / footer */
+  .cta{text-align:center;padding:96px 0}
+  .cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,68px);line-height:1.1;margin-bottom:20px}
+  .cta h2 em{font-style:italic;color:var(--accent)}
+  .cta p{color:var(--muted);font-size:16px;max-width:520px;margin:0 auto 34px;line-height:1.65}
+  .cta-sub{margin-top:18px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.04em}
+  .cta-sub a{color:var(--muted)}
+  .cta-sub a:hover{color:var(--ink);text-decoration:underline}
+  .copyable{cursor:pointer;border-bottom:1px dotted var(--muted)}
+  .copyable:hover{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:26px 0 34px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .foot a:hover{color:var(--ink)}
+
+  @media (max-width:900px){
+    nav a:not(.nav-cta){display:none}
+    .destinations{grid-template-columns:1fr}
+    .spots{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .products,.guide,.steps,.quotes{grid-template-columns:1fr}
+    .guide .ph img{height:340px}
+    .head-right{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#">fanxy<span>.</span>lijiang</a>
+    <div class="head-right">
+      <nav>
+        <a href="#itineraries" data-i18n="nav_itin">Itineraries</a>
+        <a href="#private" data-i18n="nav_priv">Private Guide</a>
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a class="nav-cta" href="#contact" data-i18n="nav_book">Book a call</a>
+      </nav>
+      <div class="controls">
+        <div class="lang-wrap" id="langWrap">
+          <button type="button" class="lang-current" id="langCurrent" aria-haspopup="true" aria-expanded="false">
+            <span id="langCurrentLabel">EN</span><span class="caret">▾</span>
+          </button>
+          <div class="lang-menu" role="menu">
+            <button type="button" data-lang="en" class="active">EN</button>
+            <button type="button" data-lang="zh-CN">简中</button>
+            <button type="button" data-lang="zh-TW">繁中</button>
+          </div>
+        </div>
+        <button type="button" class="music-btn" id="musicBtn" aria-label="Toggle background music">
+          <span class="bars"><i></i><i></i><i></i></span><span data-i18n="music">Music</span>
+        </button>
+      </div>
+      <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="wrap hero">
+  <p class="kicker"><b>—</b>&nbsp; <span data-i18n="kicker">Yunnan · Local guide</span></p>
+  <h1 data-i18n-html="hero_title">Yunnan, <em>quietly</em><br>done properly.</h1>
+  <div class="hero-sub">
+    <div class="hero-actions">
+      <a class="btn solid" href="#itineraries" data-i18n="hero_btn1">See the itineraries</a>
+      <a class="btn ghost" href="#private" data-i18n="hero_btn2">Private guiding</a>
+    </div>
+  </div>
+  <div class="hero-motto">
+    <div class="big" data-i18n="motto_big">山</div>
+    <div class="small" data-i18n="motto_small">山就在那，你不朝它走去，它便向你走来</div>
+  </div>
+  <figure class="hero-img">
+    <div class="track" id="heroTrack">
+      <div class="slide"><img src="images/cangshan.webp" alt="Cangshan"></div>
+      <div class="slide"><img src="images/meili.webp" alt="Meili Snow Mountain"></div>
+      <div class="slide"><img src="images/yulong.webp" alt="Jade Dragon Snow Mountain"></div>
+    </div>
+    <button type="button" class="nav-arrow nav-prev" id="heroPrev" aria-label="Previous">‹</button>
+    <button type="button" class="nav-arrow nav-next" id="heroNext" aria-label="Next">›</button>
+    <div class="dots" id="heroDots">
+      <button type="button" data-i="0" class="active" aria-label="Slide 1"></button>
+      <button type="button" data-i="1" aria-label="Slide 2"></button>
+      <button type="button" data-i="2" aria-label="Slide 3"></button>
+    </div>
+  </figure>
+</div>
+
+<!-- PRODUCTS -->
+<section id="itineraries">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n-html="prod_title">Two ways to <em>plan</em> your trip</h2>
+      <span class="sec-no"><b>01</b> / <span data-i18n="prod_no">Itineraries</span></span>
+    </div>
+    <div class="products">
+
+      <article class="card">
+        <div class="ph"><img src="images/ready-made.webp" alt="Ready-made route"></div>
+        <div class="bd">
+          <p class="tag" data-i18n="p1_tag">Ready-made · Instant download</p>
+          <h3 data-i18n="p1_h">The Yunnan Multi-Day Plan</h3>
+          <p data-i18n="p1_p">A complete day-by-day itinerary, personally scouted by me across Yunnan — routes and sights timed to miss the tour-bus crowds.</p>
+          <ul class="feat">
+            <li><span data-i18n="f_format">Format</span><span data-i18n="p1_f1">PDF, Chinese / English</span></li>
+            <li><span data-i18n="f_covers">Covers</span><span data-i18n="p1_f2">Multi-day · hour by hour</span></li>
+            <li><span data-i18n="f_includes">Includes</span><span data-i18n="p1_f3">Routes, food picks, tips</span></li>
+          </ul>
+          <div class="price-row">
+            <span class="price">$2–12 <small>USD · ¥15–85 CNY</small></span>
+            <button class="buy" type="button" data-i18n="p1_buy">Buy the plan</button>
+          </div>
+          <p class="note" data-i18n="p1_note">Delivered by email right after payment.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph"><img src="images/tailor-made.webp" alt="Tailor-made route"></div>
+        <div class="bd">
+          <p class="tag" data-i18n="p2_tag">Tailor-made · Built for your dates</p>
+          <h3 data-i18n="p2_h">Your Yunnan Trip, Planned for You</h3>
+          <p data-i18n="p2_p">Tell me when you're coming, what you love, and how you travel. I build a personal route — pacing, stays, detours — and send it as a clean PDF.</p>
+          <ul class="feat">
+            <li><span data-i18n="f_format">Format</span><span data-i18n="p2_f1">PDF, Chinese / English</span></li>
+            <li><span data-i18n="f_turn">Turnaround</span><span data-i18n="p2_f2">Within 48 hours</span></li>
+            <li><span data-i18n="f_includes">Includes</span><span data-i18n="p2_f3">1 revision round</span></li>
+          </ul>
+          <div class="price-row">
+            <span class="price">$25 <small>USD · ¥180 CNY</small></span>
+            <button class="buy" type="button" data-i18n="p2_buy">Plan my trip</button>
+          </div>
+          <p class="note" data-i18n="p2_note">You'll get a short form after checkout.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE GUIDE -->
+<section id="private">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n-html="priv_title">Or walk it <em>with me</em></h2>
+      <span class="sec-no"><b>02</b> / <span data-i18n="priv_no">Private guiding &amp; car</span></span>
+    </div>
+    <div class="guide">
+      <figure class="ph"><img src="images/personal.webp" alt="fanxy in the mountains"></figure>
+      <div>
+        <h3 data-i18n-html="priv_h">A local in the car,<br>not a tour <em>script.</em></h3>
+        <p data-i18n="priv_p">Most visitors see Lijiang in a day, from a bus window. With a private car and a local driver-guide, you set the pace: sunrise at the snow mountain, lunch where locals eat, an extra hour in a village nobody tours.</p>
+        <ul class="svc">
+          <li><span class="n">i.</span><div><b data-i18n="s1_h">Private guiding</b><span data-i18n="s1_p">Full-day or half-day, in English. Old town, snow mountain, Baisha, Shuhe — or somewhere quieter.</span></div></li>
+          <li><span class="n">ii.</span><div><b data-i18n="s2_h">Car with driver</b><span data-i18n="s2_p">Clean, air-conditioned car for day trips around Lijiang and to Shangri-La or Dali.</span></div></li>
+          <li><span class="n">iii.</span><div><b data-i18n="s3_h">Multi-day trips</b><span data-i18n="s3_p">2–4 day routes into the mountains, planned and driven end to end.</span></div></li>
+        </ul>
+        <a class="btn solid" href="#contact" data-i18n="priv_btn">Ask about dates &amp; rates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n-html="how_title">How it <em>works</em></h2>
+      <span class="sec-no"><b>03</b> / <span data-i18n="how_no">Three steps</span></span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h4 data-i18n="st1_h">Pick a plan</h4><p data-i18n="st1_p">Download the ready-made 3-day plan instantly, or order a tailor-made one built around your dates.</p></div>
+      <div class="step"><span class="n">2</span><h4 data-i18n="st2_h">Pay securely</h4><p data-i18n="st2_p">Checkout by card. The PDF lands in your inbox within minutes — no account, no app.</p></div>
+      <div class="step"><span class="n">3</span><h4 data-i18n="st3_h">Come say hello</h4><p data-i18n="st3_p">Want a guide and car on the ground? Message me with your dates and I'll confirm availability.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n-html="gal_title">Places I <em>walk</em> people through</h2>
+      <span class="sec-no"><b>04</b> / <span data-i18n="gal_no">Gallery</span></span>
+    </div>
+
+    <!-- three destination covers -->
+    <div class="destinations" id="destIndex">
+      <button type="button" class="dest" data-dest="lijiang">
+        <div class="ph"><img src="images/cover-lijiang.webp" alt="Lijiang"></div>
+        <div class="bd">
+          <span class="no">i.</span>
+          <h3 data-i18n="d_lijiang_h">Lijiang</h3>
+          <p data-i18n="d_lijiang_p">Old town lanes, the snow mountain, lakeside villages — my home ground.</p>
+          <span class="more" data-i18n="d_more">View photos →</span>
+        </div>
+      </button>
+      <button type="button" class="dest" data-dest="dali">
+        <div class="ph"><img src="images/cover-dali.webp" alt="Dali"></div>
+        <div class="bd">
+          <span class="no">ii.</span>
+          <h3 data-i18n="d_dali_h">Dali</h3>
+          <p data-i18n="d_dali_p">Erhai Lake, Cangshan, the old town — slow days by the water.</p>
+          <span class="more" data-i18n="d_more">View photos →</span>
+        </div>
+      </button>
+      <button type="button" class="dest" data-dest="shangrila">
+        <div class="ph"><img src="images/cover-shangrila.webp" alt="Shangri-La"></div>
+        <div class="bd">
+          <span class="no">iii.</span>
+          <h3 data-i18n="d_shangrila_h">Shangri-La</h3>
+          <p data-i18n="d_shangrila_p">High plateau grasslands, monasteries and prayer flags.</p>
+          <span class="more" data-i18n="d_more">View photos →</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Lijiang detail -->
+    <div class="dest-view" id="view-lijiang">
+      <button type="button" class="back-btn" data-back data-i18n="d_back">← All places</button>
+      <h3 data-i18n="d_lijiang_h">Lijiang</h3>
+      <p class="lead" data-i18n="d_lijiang_lead">The places below are the ones I take people to most — click any photo to enlarge it.</p>
+      <div class="spots">
+        <figure class="spot" data-full="images/old-town-alley.webp" data-cap-key="g1"><div class="ph"><img src="images/old-town-alley.webp" alt="Old town alley"></div><figcaption><span class="no">01</span><span class="nm" data-i18n="g1">Old Town Alley</span></figcaption></figure>
+        <figure class="spot" data-full="images/shuhe.webp" data-cap-key="g2"><div class="ph"><img src="images/shuhe.webp" alt="Shuhe ancient town"></div><figcaption><span class="no">02</span><span class="nm" data-i18n="g2">Shuhe Ancient Town</span></figcaption></figure>
+        <figure class="spot" data-full="images/lashihai.webp" data-cap-key="g3"><div class="ph"><img src="images/lashihai.webp" alt="Lashihai lake"></div><figcaption><span class="no">03</span><span class="nm" data-i18n="g3">Lashihai</span></figcaption></figure>
+        <figure class="spot" data-full="images/gemu-goddess.webp" data-cap-key="g4"><div class="ph"><img src="images/gemu-goddess.webp" alt="Gemu Goddess Mountain"></div><figcaption><span class="no">04</span><span class="nm" data-i18n="g4">Gemu Goddess Mountain</span></figcaption></figure>
+        <figure class="spot" data-full="images/yulong-rain.webp" data-cap-key="g5"><div class="ph"><img src="images/yulong-rain.webp" alt="Jade Dragon Snow Mountain in rain"></div><figcaption><span class="no">05</span><span class="nm" data-i18n="g5">Jade Dragon Snow Mountain, Rain</span></figcaption></figure>
+        <figure class="spot" data-full="images/heilongtan.webp" data-cap-key="g6"><div class="ph"><img src="images/heilongtan.webp" alt="Black Dragon Pool"></div><figcaption><span class="no">06</span><span class="nm" data-i18n="g6">Black Dragon Pool</span></figcaption></figure>
+        <figure class="spot" data-full="images/sanduo.webp" data-cap-key="g7"><div class="ph"><img src="images/sanduo.webp" alt="Sanduo shrine"></div><figcaption><span class="no">07</span><span class="nm" data-i18n="g7">Sanduo Shrine</span></figcaption></figure>
+      </div>
+    </div>
+
+    <!-- Dali detail -->
+    <div class="dest-view" id="view-dali">
+      <button type="button" class="back-btn" data-back data-i18n="d_back">← All places</button>
+      <h3 data-i18n="d_dali_h">Dali</h3>
+      <p class="lead" data-i18n="d_dali_lead">Erhai and Cangshan, photographed on the road. More frames coming soon.</p>
+      <div class="empty-note" data-i18n="d_dali_empty">Photos for Dali are on the way — check back soon.</div>
+    </div>
+
+    <!-- Shangri-La detail -->
+    <div class="dest-view" id="view-shangrila">
+      <button type="button" class="back-btn" data-back data-i18n="d_back">← All places</button>
+      <h3 data-i18n="d_shangrila_h">Shangri-La</h3>
+      <p class="lead" data-i18n="d_shangrila_lead">Up on the plateau — click the photo to enlarge it.</p>
+      <div class="spots">
+        <figure class="spot" data-full="images/pudacuo.webp" data-cap-key="g8"><div class="ph"><img src="images/pudacuo.webp" alt="Pudacuo"></div><figcaption><span class="no">01</span><span class="nm" data-i18n="g8">Pudacuo</span></figcaption></figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img id="lbImg" src="" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+  <p class="lb-count" id="lbCount"></p>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<!-- TESTIMONIALS (placeholder) -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n-html="quote_title">Kind <em>words</em></h2>
+      <span class="sec-no"><b>05</b> / <span data-i18n="quote_no">From travellers</span></span>
+    </div>
+    <div class="quotes">
+      <div class="quote"><p class="stars">★★★★★</p><p data-i18n="q1">“Placeholder quote — swap in a real TripAdvisor review.”</p><p class="who" data-i18n="q_who">Name · Country</p></div>
+      <div class="quote"><p class="stars">★★★★★</p><p data-i18n="q1">“Placeholder quote — swap in a real TripAdvisor review.”</p><p class="who" data-i18n="q_who">Name · Country</p></div>
+      <div class="quote"><p class="stars">★★★★★</p><p data-i18n="q1">“Placeholder quote — swap in a real TripAdvisor review.”</p><p class="who" data-i18n="q_who">Name · Country</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="wrap cta" id="contact">
+  <h2 data-i18n-html="cta_title">Say <em>hello.</em></h2>
+  <p data-i18n="cta_p">Travelling soon, or still deciding? Send your dates and I'll reply within a day — usually much faster.</p>
+  <a class="btn solid" id="messengerBtn" href="https://m.me/100087477974935" target="_blank" rel="noopener">Message me on Messenger</a>
+  <p class="cta-sub">
+    <span class="copyable" id="wechatCopy" title="Click to copy">WeChat: fanxy1120h</span>
+    <span id="wechatCopied" style="display:none;color:var(--accent)">Copied ✓</span>
+    · Email: <a href="mailto:fanxy1403688240@gmail.com">fanxy1403688240@gmail.com</a>
+  </p>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="foot1">© 2026 fanxy · Lijiang, Yunnan</span>
+    <span><a href="#">Facebook</a> · <a href="#">TripAdvisor</a> · <a href="#">Instagram</a></span>
+  </div>
+</footer>
+
+<script>
+let I18N = { "en": {}, "zh-CN": {}, "zh-TW": {} };
+let currentLang = "en";
+async function loadI18N(){
+  const langs = ["en", "zh-CN", "zh-TW"];
+  await Promise.all(langs.map(async (l)=>{
+    try{
+      const r = await fetch("/content/site." + l + ".yml");
+      if(r.ok) I18N[l] = parseYaml(await r.text());
+    }catch(e){}
+  }));
+}
+function parseYaml(text){
+  const out = {};
+  text.split("
+").forEach(line=>{
+    const mm = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
+    if(!mm) return;
+    let v = mm[2].trim();
+    if((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+    out[mm[1]] = v.replace(/\n/g, "
+").replace(/\\"/g, '"');
+  });
+  return out;
+}
+
+function setLang(lang){
+  currentLang = lang;
+  const dict = I18N[lang] || I18N.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{
+    const k = el.getAttribute("data-i18n-html");
+    if(dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll(".lang-menu button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+  const lbl = document.getElementById("langCurrentLabel");
+  if(lbl){
+    const cur = document.querySelector('.lang-menu button[data-lang="'+lang+'"]');
+    if(cur) lbl.textContent = cur.textContent;
+  }
+  try{ localStorage.setItem("lijiang-lang", lang); }catch(e){}
+}
+
+const langWrap = document.getElementById("langWrap");
+const langCurrent = document.getElementById("langCurrent");
+langCurrent.addEventListener("click", (e)=>{
+  e.stopPropagation();
+  const open = langWrap.classList.toggle("open");
+  langCurrent.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.querySelectorAll(".lang-menu button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    setLang(b.dataset.lang);
+    langWrap.classList.remove("open");
+    langCurrent.setAttribute("aria-expanded", "false");
+  });
+});
+document.addEventListener("click", (e)=>{
+  if(!langWrap.contains(e.target)){
+    langWrap.classList.remove("open");
+    langCurrent.setAttribute("aria-expanded", "false");
+  }
+});
+
+/* restore saved language, default English */
+let saved = "en";
+try{ saved = localStorage.getItem("lijiang-lang") || "en"; }catch(e){}
+loadI18N().then(()=> setLang(saved));
+
+/* ---------- background music ---------- */
+const bgm = document.getElementById("bgm");
+const musicBtn = document.getElementById("musicBtn");
+bgm.volume = 0.5;
+
+function syncMusicBtn(){
+  musicBtn.classList.toggle("playing", !bgm.paused);
+}
+function tryPlay(){
+  const p = bgm.play();
+  if(p && p.catch) p.catch(()=>{ /* autoplay blocked; first click will start it */ });
+  if(p && p.then) p.then(syncMusicBtn).catch(()=>{});
+}
+bgm.addEventListener("play", syncMusicBtn);
+bgm.addEventListener("pause", syncMusicBtn);
+
+musicBtn.addEventListener("click", ()=>{
+  if(bgm.paused){ tryPlay(); } else { bgm.pause(); }
+});
+
+/* autoplay on load; if the browser blocks it, start on first interaction */
+tryPlay();
+const kick = ()=>{ if(bgm.paused) tryPlay(); };
+window.addEventListener("pointerdown", kick, { once:true });
+window.addEventListener("keydown", kick, { once:true });
+
+/* ---------- destinations: index <-> detail ---------- */
+const destIndex = document.getElementById("destIndex");
+const destViews = document.querySelectorAll(".dest-view");
+
+function showDest(name){
+  destIndex.style.display = "none";
+  destViews.forEach(v=> v.classList.toggle("active", v.id === "view-" + name));
+  document.getElementById("gallery").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function showIndex(){
+  destViews.forEach(v=> v.classList.remove("active"));
+  destIndex.style.display = "";
+  document.getElementById("gallery").scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.querySelectorAll(".dest[data-dest]").forEach(card=>{
+  card.addEventListener("click", ()=> showDest(card.dataset.dest));
+});
+document.querySelectorAll("[data-back]").forEach(btn=>{
+  btn.addEventListener("click", showIndex);
+});
+
+/* ---------- lightbox ---------- */
+const lightbox = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+const lbCount = document.getElementById("lbCount");
+let lbList = [], lbIdx = 0, lbLang = "en";
+
+function capText(key){
+  const dict = I18N[lbLang] || I18N.en;
+  return dict[key] || key;
+}
+function renderLb(){
+  const item = lbList[lbIdx];
+  if(!item) return;
+  lbImg.src = item.full;
+  lbCap.textContent = capText(item.key);
+  lbCount.textContent = (lbIdx + 1) + " / " + lbList.length;
+}
+function openLb(spots, idx){
+  lbList = spots;
+  lbIdx = idx;
+  lbLang = currentLang;
+  renderLb();
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeLb(){
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+}
+function stepLb(d){
+  lbIdx = (lbIdx + d + lbList.length) % lbList.length;
+  renderLb();
+}
+document.querySelectorAll(".dest-view").forEach(view=>{
+  const spots = Array.from(view.querySelectorAll(".spot"));
+  spots.forEach((spot, i)=>{
+    spot.addEventListener("click", ()=> openLb(
+      spots.map(s=>({ full:s.dataset.full, key:s.dataset.capKey })), i
+    ));
+  });
+});
+document.getElementById("lbClose").addEventListener("click", closeLb);
+document.getElementById("lbPrev").addEventListener("click", (e)=>{ e.stopPropagation(); stepLb(-1); });
+document.getElementById("lbNext").addEventListener("click", (e)=>{ e.stopPropagation(); stepLb(1); });
+lightbox.addEventListener("click", (e)=>{ if(e.target === lightbox) closeLb(); });
+document.addEventListener("keydown", (e)=>{
+  if(!lightbox.classList.contains("open")) return;
+  if(e.key === "Escape") closeLb();
+  if(e.key === "ArrowLeft") stepLb(-1);
+  if(e.key === "ArrowRight") stepLb(1);
+});
+
+/* ---------- hero slider ---------- */
+const heroTrack = document.getElementById("heroTrack");
+const heroDots = document.querySelectorAll("#heroDots button");
+const heroTotal = heroTrack.children.length;
+
+function heroGo(i){
+  const w = heroTrack.clientWidth;
+  heroTrack.scrollTo({ left: i * w, behavior: "smooth" });
+}
+function heroIndex(){
+  const w = heroTrack.clientWidth || 1;
+  return Math.round(heroTrack.scrollLeft / w);
+}
+function heroSync(){
+  const idx = heroIndex();
+  heroDots.forEach((d, i)=> d.classList.toggle("active", i === idx));
+}
+document.getElementById("heroPrev").addEventListener("click", ()=>{
+  heroGo((heroIndex() - 1 + heroTotal) % heroTotal);
+});
+document.getElementById("heroNext").addEventListener("click", ()=>{
+  heroGo((heroIndex() + 1) % heroTotal);
+});
+heroDots.forEach(d=>{
+  d.addEventListener("click", ()=> heroGo(parseInt(d.dataset.i, 10)));
+});
+heroTrack.addEventListener("scroll", heroSync, { passive:true });
+
+/* ---------- WeChat copy ---------- */
+const wechatCopy = document.getElementById("wechatCopy");
+const wechatCopied = document.getElementById("wechatCopied");
+let copyTimer = null;
+wechatCopy.addEventListener("click", async ()=>{
+  const text = "fanxy1120h";
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); }catch(_){}
+    document.body.removeChild(ta);
+  }
+  wechatCopy.style.display = "none";
+  wechatCopied.style.display = "inline";
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(()=>{
+    wechatCopied.style.display = "none";
+    wechatCopy.style.display = "inline";
+  }, 1600);
+});
+
+/* ---------- Messenger: copy opener, then open ---------- */
+document.getElementById("messengerBtn").addEventListener("click", async ()=>{
+  const opener = "Hi Fanxy, I'm travelling to Yunnan on [date]...";
+  try{ await navigator.clipboard.writeText(opener); }catch(e){}
+});
+</script>
+
+</body>
+</html>

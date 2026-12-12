@@ -1,0 +1,318 @@
+backend:
+  name: github
+  repo: fanxyxoxoxo/fanxylijiang
+  branch: main
+  base_url: https://decap-auth.fanxylijiang.cc.cd
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "site_en"
+    label: "网站文案 · English"
+    files:
+      - name: "site"
+        label: "English 文案"
+        file: "public/content/site.en.yml"
+        fields:
+          - {label: "导航-行程", name: "nav_itin", widget: "string"}
+          - {label: "导航-私人向导", name: "nav_priv", widget: "string"}
+          - {label: "导航-如何购买", name: "nav_how", widget: "string"}
+          - {label: "导航-预约按钮", name: "nav_book", widget: "string"}
+          - {label: "音乐按钮", name: "music", widget: "string"}
+          - {label: "顶部小字", name: "kicker", widget: "string"}
+          - {label: "大标题 (HTML)", name: "hero_title", widget: "string"}
+          - {label: "按钮1", name: "hero_btn1", widget: "string"}
+          - {label: "按钮2", name: "hero_btn2", widget: "string"}
+          - {label: "山字", name: "motto_big", widget: "string"}
+          - {label: "山下小字", name: "motto_small", widget: "string"}
+          - {label: "产品区标题 (HTML)", name: "prod_title", widget: "string"}
+          - {label: "产品区编号", name: "prod_no", widget: "string"}
+          - {label: "现成版标签", name: "p1_tag", widget: "string"}
+          - {label: "现成版标题", name: "p1_h", widget: "string"}
+          - {label: "现成版介绍", name: "p1_p", widget: "text"}
+          - {label: "现成版形式", name: "p1_f1", widget: "string"}
+          - {label: "现成版覆盖", name: "p1_f2", widget: "string"}
+          - {label: "现成版包含", name: "p1_f3", widget: "string"}
+          - {label: "现成版按钮", name: "p1_buy", widget: "string"}
+          - {label: "现成版备注", name: "p1_note", widget: "string"}
+          - {label: "定制版标签", name: "p2_tag", widget: "string"}
+          - {label: "定制版标题", name: "p2_h", widget: "string"}
+          - {label: "定制版介绍", name: "p2_p", widget: "text"}
+          - {label: "定制版形式", name: "p2_f1", widget: "string"}
+          - {label: "定制版交付", name: "p2_f2", widget: "string"}
+          - {label: "定制版包含", name: "p2_f3", widget: "string"}
+          - {label: "定制版按钮", name: "p2_buy", widget: "string"}
+          - {label: "定制版备注", name: "p2_note", widget: "string"}
+          - {label: "字段名-形式", name: "f_format", widget: "string"}
+          - {label: "字段名-覆盖", name: "f_covers", widget: "string"}
+          - {label: "字段名-包含", name: "f_includes", widget: "string"}
+          - {label: "字段名-交付时间", name: "f_turn", widget: "string"}
+          - {label: "向导区标题 (HTML)", name: "priv_title", widget: "string"}
+          - {label: "向导区编号", name: "priv_no", widget: "string"}
+          - {label: "向导区小标题 (HTML)", name: "priv_h", widget: "string"}
+          - {label: "向导区介绍", name: "priv_p", widget: "text"}
+          - {label: "服务1标题", name: "s1_h", widget: "string"}
+          - {label: "服务1介绍", name: "s1_p", widget: "text"}
+          - {label: "服务2标题", name: "s2_h", widget: "string"}
+          - {label: "服务2介绍", name: "s2_p", widget: "text"}
+          - {label: "服务3标题", name: "s3_h", widget: "string"}
+          - {label: "服务3介绍", name: "s3_p", widget: "text"}
+          - {label: "向导区按钮", name: "priv_btn", widget: "string"}
+          - {label: "步骤区标题 (HTML)", name: "how_title", widget: "string"}
+          - {label: "步骤区编号", name: "how_no", widget: "string"}
+          - {label: "步骤1标题", name: "st1_h", widget: "string"}
+          - {label: "步骤1介绍", name: "st1_p", widget: "text"}
+          - {label: "步骤2标题", name: "st2_h", widget: "string"}
+          - {label: "步骤2介绍", name: "st2_p", widget: "text"}
+          - {label: "步骤3标题", name: "st3_h", widget: "string"}
+          - {label: "步骤3介绍", name: "st3_p", widget: "text"}
+          - {label: "评价区标题 (HTML)", name: "quote_title", widget: "string"}
+          - {label: "评价区编号", name: "quote_no", widget: "string"}
+          - {label: "评价占位文案", name: "q1", widget: "text"}
+          - {label: "评价署名占位", name: "q_who", widget: "string"}
+          - {label: "画廊标题 (HTML)", name: "gal_title", widget: "string"}
+          - {label: "画廊编号", name: "gal_no", widget: "string"}
+          - {label: "丽江名", name: "d_lijiang_h", widget: "string"}
+          - {label: "大理名", name: "d_dali_h", widget: "string"}
+          - {label: "香格里拉名", name: "d_shangrila_h", widget: "string"}
+          - {label: "丽江简介", name: "d_lijiang_p", widget: "text"}
+          - {label: "大理简介", name: "d_dali_p", widget: "text"}
+          - {label: "香格里拉简介", name: "d_shangrila_p", widget: "text"}
+          - {label: "查看照片", name: "d_more", widget: "string"}
+          - {label: "返回按钮", name: "d_back", widget: "string"}
+          - {label: "丽江详情介绍", name: "d_lijiang_lead", widget: "text"}
+          - {label: "大理详情介绍", name: "d_dali_lead", widget: "text"}
+          - {label: "大理空提示", name: "d_dali_empty", widget: "text"}
+          - {label: "香格里拉详情介绍", name: "d_shangrila_lead", widget: "text"}
+          - {label: "图注1 古镇巷影", name: "g1", widget: "string"}
+          - {label: "图注2 束河古镇", name: "g2", widget: "string"}
+          - {label: "图注3 拉市海", name: "g3", widget: "string"}
+          - {label: "图注4 格姆女神山", name: "g4", widget: "string"}
+          - {label: "图注5 玉龙雪山雨影", name: "g5", widget: "string"}
+          - {label: "图注6 黑龙潭", name: "g6", widget: "string"}
+          - {label: "图注7 三朵神", name: "g7", widget: "string"}
+          - {label: "图注8 普达措", name: "g8", widget: "string"}
+          - {label: "联系区标题 (HTML)", name: "cta_title", widget: "string"}
+          - {label: "联系区介绍", name: "cta_p", widget: "text"}
+          - {label: "页脚版权", name: "foot1", widget: "string"}
+
+  - name: "site_zhcn"
+    label: "网站文案 · 简体中文"
+    files:
+      - name: "site"
+        label: "简体中文文案"
+        file: "public/content/site.zh-CN.yml"
+        fields:
+          - {label: "导航-行程", name: "nav_itin", widget: "string"}
+          - {label: "导航-私人向导", name: "nav_priv", widget: "string"}
+          - {label: "导航-如何购买", name: "nav_how", widget: "string"}
+          - {label: "导航-预约按钮", name: "nav_book", widget: "string"}
+          - {label: "音乐按钮", name: "music", widget: "string"}
+          - {label: "顶部小字", name: "kicker", widget: "string"}
+          - {label: "大标题 (HTML)", name: "hero_title", widget: "string"}
+          - {label: "按钮1", name: "hero_btn1", widget: "string"}
+          - {label: "按钮2", name: "hero_btn2", widget: "string"}
+          - {label: "山字", name: "motto_big", widget: "string"}
+          - {label: "山下小字", name: "motto_small", widget: "string"}
+          - {label: "产品区标题 (HTML)", name: "prod_title", widget: "string"}
+          - {label: "产品区编号", name: "prod_no", widget: "string"}
+          - {label: "现成版标签", name: "p1_tag", widget: "string"}
+          - {label: "现成版标题", name: "p1_h", widget: "string"}
+          - {label: "现成版介绍", name: "p1_p", widget: "text"}
+          - {label: "现成版形式", name: "p1_f1", widget: "string"}
+          - {label: "现成版覆盖", name: "p1_f2", widget: "string"}
+          - {label: "现成版包含", name: "p1_f3", widget: "string"}
+          - {label: "现成版按钮", name: "p1_buy", widget: "string"}
+          - {label: "现成版备注", name: "p1_note", widget: "string"}
+          - {label: "定制版标签", name: "p2_tag", widget: "string"}
+          - {label: "定制版标题", name: "p2_h", widget: "string"}
+          - {label: "定制版介绍", name: "p2_p", widget: "text"}
+          - {label: "定制版形式", name: "p2_f1", widget: "string"}
+          - {label: "定制版交付", name: "p2_f2", widget: "string"}
+          - {label: "定制版包含", name: "p2_f3", widget: "string"}
+          - {label: "定制版按钮", name: "p2_buy", widget: "string"}
+          - {label: "定制版备注", name: "p2_note", widget: "string"}
+          - {label: "字段名-形式", name: "f_format", widget: "string"}
+          - {label: "字段名-覆盖", name: "f_covers", widget: "string"}
+          - {label: "字段名-包含", name: "f_includes", widget: "string"}
+          - {label: "字段名-交付时间", name: "f_turn", widget: "string"}
+          - {label: "向导区标题 (HTML)", name: "priv_title", widget: "string"}
+          - {label: "向导区编号", name: "priv_no", widget: "string"}
+          - {label: "向导区小标题 (HTML)", name: "priv_h", widget: "string"}
+          - {label: "向导区介绍", name: "priv_p", widget: "text"}
+          - {label: "服务1标题", name: "s1_h", widget: "string"}
+          - {label: "服务1介绍", name: "s1_p", widget: "text"}
+          - {label: "服务2标题", name: "s2_h", widget: "string"}
+          - {label: "服务2介绍", name: "s2_p", widget: "text"}
+          - {label: "服务3标题", name: "s3_h", widget: "string"}
+          - {label: "服务3介绍", name: "s3_p", widget: "text"}
+          - {label: "向导区按钮", name: "priv_btn", widget: "string"}
+          - {label: "步骤区标题 (HTML)", name: "how_title", widget: "string"}
+          - {label: "步骤区编号", name: "how_no", widget: "string"}
+          - {label: "步骤1标题", name: "st1_h", widget: "string"}
+          - {label: "步骤1介绍", name: "st1_p", widget: "text"}
+          - {label: "步骤2标题", name: "st2_h", widget: "string"}
+          - {label: "步骤2介绍", name: "st2_p", widget: "text"}
+          - {label: "步骤3标题", name: "st3_h", widget: "string"}
+          - {label: "步骤3介绍", name: "st3_p", widget: "text"}
+          - {label: "评价区标题 (HTML)", name: "quote_title", widget: "string"}
+          - {label: "评价区编号", name: "quote_no", widget: "string"}
+          - {label: "评价占位文案", name: "q1", widget: "text"}
+          - {label: "评价署名占位", name: "q_who", widget: "string"}
+          - {label: "画廊标题 (HTML)", name: "gal_title", widget: "string"}
+          - {label: "画廊编号", name: "gal_no", widget: "string"}
+          - {label: "丽江名", name: "d_lijiang_h", widget: "string"}
+          - {label: "大理名", name: "d_dali_h", widget: "string"}
+          - {label: "香格里拉名", name: "d_shangrila_h", widget: "string"}
+          - {label: "丽江简介", name: "d_lijiang_p", widget: "text"}
+          - {label: "大理简介", name: "d_dali_p", widget: "text"}
+          - {label: "香格里拉简介", name: "d_shangrila_p", widget: "text"}
+          - {label: "查看照片", name: "d_more", widget: "string"}
+          - {label: "返回按钮", name: "d_back", widget: "string"}
+          - {label: "丽江详情介绍", name: "d_lijiang_lead", widget: "text"}
+          - {label: "大理详情介绍", name: "d_dali_lead", widget: "text"}
+          - {label: "大理空提示", name: "d_dali_empty", widget: "text"}
+          - {label: "香格里拉详情介绍", name: "d_shangrila_lead", widget: "text"}
+          - {label: "图注1 古镇巷影", name: "g1", widget: "string"}
+          - {label: "图注2 束河古镇", name: "g2", widget: "string"}
+          - {label: "图注3 拉市海", name: "g3", widget: "string"}
+          - {label: "图注4 格姆女神山", name: "g4", widget: "string"}
+          - {label: "图注5 玉龙雪山雨影", name: "g5", widget: "string"}
+          - {label: "图注6 黑龙潭", name: "g6", widget: "string"}
+          - {label: "图注7 三朵神", name: "g7", widget: "string"}
+          - {label: "图注8 普达措", name: "g8", widget: "string"}
+          - {label: "联系区标题 (HTML)", name: "cta_title", widget: "string"}
+          - {label: "联系区介绍", name: "cta_p", widget: "text"}
+          - {label: "页脚版权", name: "foot1", widget: "string"}
+
+  - name: "site_zhtw"
+    label: "网站文案 · 繁體中文"
+    files:
+      - name: "site"
+        label: "繁體中文文案"
+        file: "public/content/site.zh-TW.yml"
+        fields:
+          - {label: "导航-行程", name: "nav_itin", widget: "string"}
+          - {label: "导航-私人向导", name: "nav_priv", widget: "string"}
+          - {label: "导航-如何购买", name: "nav_how", widget: "string"}
+          - {label: "导航-预约按钮", name: "nav_book", widget: "string"}
+          - {label: "音乐按钮", name: "music", widget: "string"}
+          - {label: "顶部小字", name: "kicker", widget: "string"}
+          - {label: "大标题 (HTML)", name: "hero_title", widget: "string"}
+          - {label: "按钮1", name: "hero_btn1", widget: "string"}
+          - {label: "按钮2", name: "hero_btn2", widget: "string"}
+          - {label: "山字", name: "motto_big", widget: "string"}
+          - {label: "山下小字", name: "motto_small", widget: "string"}
+          - {label: "产品区标题 (HTML)", name: "prod_title", widget: "string"}
+          - {label: "产品区编号", name: "prod_no", widget: "string"}
+          - {label: "现成版标签", name: "p1_tag", widget: "string"}
+          - {label: "现成版标题", name: "p1_h", widget: "string"}
+          - {label: "现成版介绍", name: "p1_p", widget: "text"}
+          - {label: "现成版形式", name: "p1_f1", widget: "string"}
+          - {label: "现成版覆盖", name: "p1_f2", widget: "string"}
+          - {label: "现成版包含", name: "p1_f3", widget: "string"}
+          - {label: "现成版按钮", name: "p1_buy", widget: "string"}
+          - {label: "现成版备注", name: "p1_note", widget: "string"}
+          - {label: "定制版标签", name: "p2_tag", widget: "string"}
+          - {label: "定制版标题", name: "p2_h", widget: "string"}
+          - {label: "定制版介绍", name: "p2_p", widget: "text"}
+          - {label: "定制版形式", name: "p2_f1", widget: "string"}
+          - {label: "定制版交付", name: "p2_f2", widget: "string"}
+          - {label: "定制版包含", name: "p2_f3", widget: "string"}
+          - {label: "定制版按钮", name: "p2_buy", widget: "string"}
+          - {label: "定制版备注", name: "p2_note", widget: "string"}
+          - {label: "字段名-形式", name: "f_format", widget: "string"}
+          - {label: "字段名-覆盖", name: "f_covers", widget: "string"}
+          - {label: "字段名-包含", name: "f_includes", widget: "string"}
+          - {label: "字段名-交付时间", name: "f_turn", widget: "string"}
+          - {label: "向导区标题 (HTML)", name: "priv_title", widget: "string"}
+          - {label: "向导区编号", name: "priv_no", widget: "string"}
+          - {label: "向导区小标题 (HTML)", name: "priv_h", widget: "string"}
+          - {label: "向导区介绍", name: "priv_p", widget: "text"}
+          - {label: "服务1标题", name: "s1_h", widget: "string"}
+          - {label: "服务1介绍", name: "s1_p", widget: "text"}
+          - {label: "服务2标题", name: "s2_h", widget: "string"}
+          - {label: "服务2介绍", name: "s2_p", widget: "text"}
+          - {label: "服务3标题", name: "s3_h", widget: "string"}
+          - {label: "服务3介绍", name: "s3_p", widget: "text"}
+          - {label: "向导区按钮", name: "priv_btn", widget: "string"}
+          - {label: "步骤区标题 (HTML)", name: "how_title", widget: "string"}
+          - {label: "步骤区编号", name: "how_no", widget: "string"}
+          - {label: "步骤1标题", name: "st1_h", widget: "string"}
+          - {label: "步骤1介绍", name: "st1_p", widget: "text"}
+          - {label: "步骤2标题", name: "st2_h", widget: "string"}
+          - {label: "步骤2介绍", name: "st2_p", widget: "text"}
+          - {label: "步骤3标题", name: "st3_h", widget: "string"}
+          - {label: "步骤3介绍", name: "st3_p", widget: "text"}
+          - {label: "评价区标题 (HTML)", name: "quote_title", widget: "string"}
+          - {label: "评价区编号", name: "quote_no", widget: "string"}
+          - {label: "评价占位文案", name: "q1", widget: "text"}
+          - {label: "评价署名占位", name: "q_who", widget: "string"}
+          - {label: "画廊标题 (HTML)", name: "gal_title", widget: "string"}
+          - {label: "画廊编号", name: "gal_no", widget: "string"}
+          - {label: "丽江名", name: "d_lijiang_h", widget: "string"}
+          - {label: "大理名", name: "d_dali_h", widget: "string"}
+          - {label: "香格里拉名", name: "d_shangrila_h", widget: "string"}
+          - {label: "丽江简介", name: "d_lijiang_p", widget: "text"}
+          - {label: "大理简介", name: "d_dali_p", widget: "text"}
+          - {label: "香格里拉简介", name: "d_shangrila_p", widget: "text"}
+          - {label: "查看照片", name: "d_more", widget: "string"}
+          - {label: "返回按钮", name: "d_back", widget: "string"}
+          - {label: "丽江详情介绍", name: "d_lijiang_lead", widget: "text"}
+          - {label: "大理详情介绍", name: "d_dali_lead", widget: "text"}
+          - {label: "大理空提示", name: "d_dali_empty", widget: "text"}
+          - {label: "香格里拉详情介绍", name: "d_shangrila_lead", widget: "text"}
+          - {label: "图注1 古镇巷影", name: "g1", widget: "string"}
+          - {label: "图注2 束河古镇", name: "g2", widget: "string"}
+          - {label: "图注3 拉市海", name: "g3", widget: "string"}
+          - {label: "图注4 格姆女神山", name: "g4", widget: "string"}
+          - {label: "图注5 玉龙雪山雨影", name: "g5", widget: "string"}
+          - {label: "图注6 黑龙潭", name: "g6", widget: "string"}
+          - {label: "图注7 三朵神", name: "g7", widget: "string"}
+          - {label: "图注8 普达措", name: "g8", widget: "string"}
+          - {label: "联系区标题 (HTML)", name: "cta_title", widget: "string"}
+          - {label: "联系区介绍", name: "cta_p", widget: "text"}
+          - {label: "页脚版权", name: "foot1", widget: "string"}
+
+  - name: "gallery"
+    label: "画廊照片"
+    files:
+      - name: "gallery"
+        label: "三地画廊"
+        file: "public/content/gallery.yml"
+        fields:
+          - label: "目的地封面"
+            name: "destinations"
+            widget: "list"
+            fields:
+              - {label: "ID (lijiang/dali/shangrila)", name: "id", widget: "string"}
+              - {label: "封面图", name: "cover", widget: "image"}
+              - label: "名称"
+                name: "name"
+                widget: "object"
+                fields:
+                  - {label: "English", name: "en", widget: "string"}
+                  - {label: "简体中文", name: "zh-CN", widget: "string"}
+                  - {label: "繁體中文", name: "zh-TW", widget: "string"}
+          - label: "丽江景点照片"
+            name: "spots_lijiang"
+            widget: "list"
+            summary: "{{fields.caption_key}}"
+            fields:
+              - {label: "照片", name: "image", widget: "image"}
+              - {label: "图注键 (g1-g8)", name: "caption_key", widget: "string"}
+          - label: "大理景点照片"
+            name: "spots_dali"
+            widget: "list"
+            summary: "{{fields.caption_key}}"
+            fields:
+              - {label: "照片", name: "image", widget: "image"}
+              - {label: "图注键 (g1-g8)", name: "caption_key", widget: "string"}
+          - label: "香格里拉景点照片"
+            name: "spots_shangrila"
+            widget: "list"
+            summary: "{{fields.caption_key}}"
+            fields:
+              - {label: "照片", name: "image", widget: "image"}
+              - {label: "图注键 (g1-g8)", name: "caption_key", widget: "string"}

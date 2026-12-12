@@ -1,0 +1,38 @@
+destinations:
+- id: lijiang
+  cover: /images/cover-lijiang.webp
+  name:
+    en: Lijiang
+    zh-CN: 丽江
+    zh-TW: 麗江
+- id: dali
+  cover: /images/cover-dali.webp
+  name:
+    en: Dali
+    zh-CN: 大理
+    zh-TW: 大理
+- id: shangrila
+  cover: /images/cover-shangrila.webp
+  name:
+    en: Shangri-La
+    zh-CN: 香格里拉
+    zh-TW: 香格里拉
+spots_lijiang:
+- image: /images/old-town-alley.webp
+  caption_key: g1
+- image: /images/shuhe.webp
+  caption_key: g2
+- image: /images/lashihai.webp
+  caption_key: g3
+- image: /images/gemu-goddess.webp
+  caption_key: g4
+- image: /images/yulong-rain.webp
+  caption_key: g5
+- image: /images/heilongtan.webp
+  caption_key: g6
+- image: /images/sanduo.webp
+  caption_key: g7
+spots_dali: []
+spots_shangrila:
+- image: /images/pudacuo.webp
+  caption_key: g8
